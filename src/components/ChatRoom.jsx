@@ -201,64 +201,64 @@ export default function ChatRoom({
   const leftCount = squadMembers.filter(m => m.status === 'left').length;
 
   return (
-    <div className="relative z-10 h-screen w-full max-w-5xl mx-auto flex flex-col p-2 sm:p-4">
+    <div className="relative z-10 h-[100dvh] w-full max-w-5xl mx-auto flex flex-col p-1.5 sm:p-4 overflow-hidden">
       
       {/* 4-PARTY SQUAD MASTER COUNTDOWN BAR */}
       {mode === 'squad' && (
-        <div className="w-full bg-slate-900/90 border border-pink-500/40 rounded-2xl p-2.5 mb-2 backdrop-blur-xl shadow-lg flex items-center justify-between gap-3">
-          <div className="flex items-center gap-2 text-xs font-mono text-pink-300 font-bold">
-            <Flame className="w-4 h-4 text-pink-400 animate-bounce" />
-            <span>4-Ghost Phantom Circle Auto-Vaporize:</span>
+        <div className="w-full bg-slate-900/90 border border-pink-500/40 rounded-xl sm:rounded-2xl p-2 mb-1.5 backdrop-blur-xl shadow-lg flex items-center justify-between gap-2">
+          <div className="flex items-center gap-1.5 text-[11px] sm:text-xs font-mono text-pink-300 font-bold truncate">
+            <Flame className="w-3.5 h-3.5 text-pink-400 animate-bounce flex-shrink-0" />
+            <span className="truncate">Auto-Vaporize:</span>
           </div>
-          <div className="flex items-center gap-3 flex-1 max-w-xs">
-            <div className="w-full bg-slate-950 rounded-full h-2 overflow-hidden border border-pink-500/30">
+          <div className="flex items-center gap-2 flex-1 max-w-xs">
+            <div className="w-full bg-slate-950 rounded-full h-1.5 sm:h-2 overflow-hidden border border-pink-500/30">
               <div 
                 className="bg-gradient-to-r from-pink-500 to-purple-500 h-full transition-all duration-1000"
                 style={{ width: `${(squadTimeLeft / squadDurationSec) * 100}%` }}
               />
             </div>
-            <span className="text-xs font-mono text-pink-400 font-bold tracking-wider">
+            <span className="text-[11px] sm:text-xs font-mono text-pink-400 font-bold tracking-wider flex-shrink-0">
               {formatMinSec(squadTimeLeft)}
             </span>
           </div>
         </div>
       )}
 
-      {/* HEADER BAR */}
-      <header className="flex items-center justify-between gap-2 p-3 sm:p-4 rounded-2xl bg-slate-900/90 border border-slate-800 backdrop-blur-xl shadow-xl mb-3">
+      {/* HEADER BAR (MOBILE OPTIMIZED) */}
+      <header className="flex items-center justify-between gap-2 p-2.5 sm:p-4 rounded-xl sm:rounded-2xl bg-slate-900/90 border border-slate-800 backdrop-blur-xl shadow-xl mb-2 flex-shrink-0">
         
         {/* Left Header */}
-        <div className="flex items-center gap-3">
+        <div className="flex items-center gap-2 sm:gap-3 min-w-0 flex-1">
           <button
             onClick={() => {
               soundFx.playClick();
               onLeaveRoom();
             }}
-            className="p-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 transition-colors"
+            className="p-1.5 sm:p-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 transition-colors flex-shrink-0"
             title="Leave Encounter"
           >
-            <ArrowLeft className="w-5 h-5" />
+            <ArrowLeft className="w-4 h-4 sm:w-5 sm:h-5" />
           </button>
 
-          <div className="flex items-center gap-3">
+          <div className="flex items-center gap-2 sm:gap-3 min-w-0 flex-1">
             {mode === 'squad' ? (
-              <div className="flex -space-x-2 overflow-hidden">
+              <div className="flex -space-x-1.5 overflow-hidden flex-shrink-0">
                 {squadMembers.map((m, idx) => {
                   const hasLeft = m.status === 'left';
                   return (
                     <div
                       key={idx}
-                      className={`relative inline-block h-9 w-9 rounded-xl ring-2 ${
+                      className={`relative inline-block h-7 w-7 sm:h-9 sm:w-9 rounded-lg sm:rounded-xl ring-1 sm:ring-2 ${
                         hasLeft
                           ? 'ring-red-500/60 bg-red-950/40 opacity-40 grayscale'
                           : 'ring-purple-500/50 bg-slate-800'
-                      } flex items-center justify-center text-lg shadow-md transition-all duration-500`}
+                      } flex items-center justify-center text-sm sm:text-lg shadow-md`}
                       title={`${m.alias} ${hasLeft ? '(Vanished)' : '(Active)'}`}
                     >
                       {m.avatar}
                       {hasLeft && (
-                        <div className="absolute inset-0 flex items-center justify-center bg-black/60 rounded-xl">
-                          <UserX className="w-4 h-4 text-red-400" />
+                        <div className="absolute inset-0 flex items-center justify-center bg-black/60 rounded-lg sm:rounded-xl">
+                          <UserX className="w-3 h-3 text-red-400" />
                         </div>
                       )}
                     </div>
@@ -266,37 +266,37 @@ export default function ChatRoom({
                 })}
               </div>
             ) : (
-              <div className="w-10 h-10 rounded-xl bg-gradient-to-tr from-purple-600 to-cyan-500 flex items-center justify-center text-xl shadow-md">
+              <div className="w-8 h-8 sm:w-10 sm:h-10 rounded-xl bg-gradient-to-tr from-purple-600 to-cyan-500 flex-shrink-0 flex items-center justify-center text-base sm:text-xl shadow-md">
                 {partner?.avatar || '👻'}
               </div>
             )}
 
-            <div>
-              <div className="flex items-center gap-2">
-                <span className="font-bold font-sans text-white text-sm sm:text-base">
+            <div className="min-w-0 flex-1">
+              <div className="flex items-center gap-1.5">
+                <span className="font-bold font-sans text-white text-xs sm:text-base truncate">
                   {mode === 'squad'
-                    ? `4-Ghost Phantom Circle`
+                    ? `Phantom Circle`
                     : mode === 'secret'
-                    ? (roomName || `Secret Room (${memberCount}/4)`)
-                    : partner?.alias || 'Anonymous Stranger'}
+                    ? (roomName || `Secret Room`)
+                    : partner?.alias || 'Stranger'}
                 </span>
-                <span className={`w-2.5 h-2.5 rounded-full ${partnerStatus === 'active' ? 'bg-cyan-400 animate-pulse' : 'bg-red-500'}`} />
+                <span className={`w-2 h-2 sm:w-2.5 sm:h-2.5 rounded-full flex-shrink-0 ${partnerStatus === 'active' ? 'bg-cyan-400 animate-pulse' : 'bg-red-500'}`} />
               </div>
               
-              <div className="text-xs font-mono text-slate-400">
+              <div className="text-[10px] sm:text-xs font-mono text-slate-400 truncate">
                 {partnerTyping ? (
-                  <span className="text-purple-400 animate-pulse font-semibold">Ghost is typing...</span>
+                  <span className="text-purple-400 animate-pulse font-semibold">Typing...</span>
                 ) : partnerStatus === 'left' ? (
-                  <span className="text-slate-500">Member left encounter</span>
+                  <span className="text-slate-500">Member left</span>
                 ) : (
-                  <span>
+                  <span className="truncate">
                     {mode === 'squad'
                       ? leftCount > 0
-                        ? `${memberCount} Encrypted Participants (${leftCount} Vanished)`
-                        : `4 Encrypted Participants`
+                        ? `${memberCount} Ghosts (${leftCount} Vanished)`
+                        : `4 Encrypted Ghosts`
                       : mode === 'secret'
-                      ? `Code: ${roomId} | PIN: ${passcode || 'None'}`
-                      : 'Real-time Encrypted'}
+                      ? `Code: ${roomId}`
+                      : 'Encrypted'}
                   </span>
                 )}
               </div>
@@ -305,7 +305,7 @@ export default function ChatRoom({
         </div>
 
         {/* Right Header Tools */}
-        <div className="flex items-center gap-2 sm:gap-3">
+        <div className="flex items-center gap-1.5 sm:gap-2 flex-shrink-0">
           
           {mode === 'secret' && (
             <button
@@ -316,30 +316,25 @@ export default function ChatRoom({
                 setCopiedCode(true);
                 setTimeout(() => setCopiedCode(false), 2000);
               }}
-              className="hidden sm:flex items-center gap-2 px-3 py-1.5 rounded-xl bg-cyan-950/60 hover:bg-cyan-900/80 text-cyan-300 text-xs font-mono border border-cyan-500/40 transition-all shadow-sm"
-              title="Copy Code & PIN Invite"
+              className="p-1.5 sm:px-3 sm:py-1.5 rounded-xl bg-cyan-950/60 text-cyan-300 text-[11px] font-mono border border-cyan-500/40 flex items-center gap-1"
+              title="Copy Invite"
             >
-              {copiedCode ? <Check className="w-4 h-4 text-cyan-400" /> : <Copy className="w-4 h-4" />}
-              <span>{copiedCode ? 'INVITE COPIED' : `Code: ${roomId}`}</span>
+              {copiedCode ? <Check className="w-3.5 h-3.5 text-cyan-400" /> : <Copy className="w-3.5 h-3.5" />}
+              <span className="hidden sm:inline">{copiedCode ? 'COPIED' : `Code: ${roomId}`}</span>
             </button>
           )}
 
-          <div className="hidden sm:flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-purple-950/40 border border-purple-500/40 text-xs font-mono text-purple-300 shadow-sm" title="256-Bit AES-GCM Client-Side E2E Encryption Active">
-            <Lock className="w-3.5 h-3.5 text-cyan-400" />
-            <span className="text-[11px] font-bold">AES-256 E2EE</span>
-          </div>
-
-          <div className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-slate-800/80 border border-slate-700/60 text-xs font-mono text-slate-300">
-            <Flame className={`w-4 h-4 ${burnTimer > 0 ? 'text-pink-500 animate-pulse' : 'text-slate-500'}`} />
+          <div className="flex items-center gap-1 p-1 sm:px-2.5 sm:py-1.5 rounded-xl bg-slate-800/80 border border-slate-700/60 text-[11px] font-mono text-slate-300">
+            <Flame className={`w-3.5 h-3.5 ${burnTimer > 0 ? 'text-pink-500 animate-pulse' : 'text-slate-500'}`} />
             <select
               value={burnTimer}
               onChange={(e) => setBurnTimer(Number(e.target.value))}
-              className="bg-transparent text-slate-200 focus:outline-none cursor-pointer"
+              className="bg-transparent text-slate-200 focus:outline-none text-[11px] cursor-pointer"
             >
-              <option value={0} className="bg-slate-900">Burn: Off</option>
-              <option value={10} className="bg-slate-900">Burn: 10s</option>
-              <option value={30} className="bg-slate-900">Burn: 30s</option>
-              <option value={60} className="bg-slate-900">Burn: 1m</option>
+              <option value={0} className="bg-slate-900">Off</option>
+              <option value={10} className="bg-slate-900">10s</option>
+              <option value={30} className="bg-slate-900">30s</option>
+              <option value={60} className="bg-slate-900">1m</option>
             </select>
           </div>
 
@@ -349,7 +344,8 @@ export default function ChatRoom({
                 soundFx.playClick();
                 onSkipPartner();
               }}
-              className="px-3 py-2 rounded-xl bg-purple-600/30 hover:bg-purple-600/50 text-purple-300 font-mono text-xs font-bold border border-purple-500/40 transition-all flex items-center gap-1.5"
+              className="p-1.5 sm:px-3 sm:py-2 rounded-xl bg-purple-600/30 text-purple-300 font-mono text-xs font-bold border border-purple-500/40 flex items-center gap-1"
+              title="Next Stranger"
             >
               <SkipForward className="w-4 h-4" />
               <span className="hidden sm:inline">Next</span>
@@ -363,29 +359,29 @@ export default function ChatRoom({
                 onVaporizePanic();
               }
             }}
-            className="p-2.5 rounded-xl bg-red-500/20 hover:bg-red-500/40 text-red-400 border border-red-500/50 transition-all shadow-lg shadow-red-500/20 group/panic"
-            title="PANIC VAPORIZE BUTTON"
+            className="p-1.5 sm:p-2.5 rounded-xl bg-red-500/20 text-red-400 border border-red-500/50"
+            title="PANIC VAPORIZE"
           >
-            <VaporizeIcon className="w-5 h-5 group-hover/panic:rotate-45 transition-transform" />
+            <VaporizeIcon className="w-4 h-4 sm:w-5 sm:h-5" />
           </button>
         </div>
       </header>
 
-      {/* MESSAGES FEED */}
-      <div className="flex-1 overflow-y-auto p-4 rounded-3xl bg-slate-950/70 border border-slate-800/80 backdrop-blur-xl shadow-2xl space-y-4 mb-3 custom-scrollbar">
+      {/* MESSAGES FEED (MOBILE SCROLLABLE) */}
+      <div className="flex-1 overflow-y-auto p-3 sm:p-4 rounded-2xl sm:rounded-3xl bg-slate-950/70 border border-slate-800/80 backdrop-blur-xl shadow-2xl space-y-3 mb-2 custom-scrollbar">
         
-        <div className="text-center my-4">
-          <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-slate-900 border border-slate-800 text-xs font-mono text-slate-500">
-            <Lock className="w-3.5 h-3.5 text-purple-400" />
-            {mode === 'squad' ? '4-Ghost Ephemeral Phantom Session Active. Zero Persistence.' : 'End-to-End Ghost Session Active. Zero Persistence.'}
+        <div className="text-center my-2">
+          <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-slate-900 border border-slate-800 text-[10px] sm:text-xs font-mono text-slate-500">
+            <Lock className="w-3 h-3 text-purple-400" />
+            {mode === 'squad' ? '4-Ghost Ephemeral Squad Active.' : 'End-to-End Ghost Session Active.'}
           </span>
         </div>
 
         {messages.map((msg) => {
           if (msg.isSystem) {
             return (
-              <div key={msg.id} className="flex justify-center my-2">
-                <div className="px-4 py-1.5 rounded-full bg-red-950/60 border border-red-500/40 text-xs font-mono text-red-300 backdrop-blur-md shadow-lg flex items-center gap-2 animate-pulse">
+              <div key={msg.id} className="flex justify-center my-1.5">
+                <div className="px-3 py-1 rounded-full bg-red-950/60 border border-red-500/40 text-[11px] font-mono text-red-300 shadow-md flex items-center gap-1.5 animate-pulse text-center">
                   <span>{msg.text}</span>
                 </div>
               </div>
@@ -399,15 +395,15 @@ export default function ChatRoom({
               key={msg.id}
               className={`flex flex-col ${isMine ? 'items-end' : 'items-start'} group`}
             >
-              <div className="text-[10px] font-mono text-slate-500 mb-1 px-1 flex items-center gap-1">
+              <div className="text-[9px] sm:text-[10px] font-mono text-slate-500 mb-0.5 px-1">
                 <span>{isMine ? 'You' : msg.senderProfile?.alias || 'Ghost'}</span>
               </div>
 
               <div
-                className={`relative max-w-[85%] sm:max-w-md p-3.5 rounded-2xl shadow-lg font-sans text-sm sm:text-base leading-relaxed ${
+                className={`relative max-w-[90%] sm:max-w-md p-3 rounded-2xl shadow-lg font-sans text-xs sm:text-base leading-relaxed ${
                   isMine
-                    ? 'bg-gradient-to-r from-purple-600 to-indigo-600 text-white rounded-br-none shadow-purple-900/20'
-                    : 'bg-slate-900 border border-slate-800 text-slate-100 rounded-bl-none shadow-slate-950/40'
+                    ? 'bg-gradient-to-r from-purple-600 to-indigo-600 text-white rounded-br-none'
+                    : 'bg-slate-900 border border-slate-800 text-slate-100 rounded-bl-none'
                 }`}
               >
                 {msg.burnTimer > 0 && (
@@ -421,25 +417,25 @@ export default function ChatRoom({
                 {msg.mediaUrl && msg.mediaType === 'image' && (
                   <div className="relative mt-2 rounded-xl overflow-hidden bg-slate-950 border border-slate-800 max-w-xs">
                     {revealedImages[msg.id] === 'EXPIRED' ? (
-                      <div className="p-8 text-center bg-slate-950 text-slate-500 font-mono text-xs flex flex-col items-center gap-2">
-                        <Flame className="w-6 h-6 text-pink-500 animate-pulse" />
+                      <div className="p-6 text-center bg-slate-950 text-slate-500 font-mono text-[11px] flex flex-col items-center gap-1.5">
+                        <Flame className="w-5 h-5 text-pink-500 animate-pulse" />
                         <span>IMAGE BURNED INTO ASHES</span>
                       </div>
                     ) : revealedImages[msg.id] > 0 ? (
                       <div className="relative">
                         <img src={msg.mediaUrl} alt="Ephemeral Attachment" className="w-full h-auto object-cover" />
-                        <div className="absolute top-2 right-2 px-2.5 py-1 rounded-full bg-black/80 backdrop-blur-md text-pink-400 font-mono text-xs flex items-center gap-1.5 border border-pink-500/40">
-                          <Flame className="w-3.5 h-3.5" />
-                          <span>Burn in {revealedImages[msg.id]}s</span>
+                        <div className="absolute top-2 right-2 px-2 py-0.5 rounded-full bg-black/80 text-pink-400 font-mono text-[10px] flex items-center gap-1">
+                          <Flame className="w-3 h-3" />
+                          <span>{revealedImages[msg.id]}s</span>
                         </div>
                       </div>
                     ) : (
                       <button
                         onClick={() => toggleRevealImage(msg.id)}
-                        className="w-full p-8 bg-slate-900/90 hover:bg-slate-800 transition-colors flex flex-col items-center justify-center gap-3 text-cyan-400 group/reveal"
+                        className="w-full p-6 bg-slate-900/90 hover:bg-slate-800 transition-colors flex flex-col items-center justify-center gap-2 text-cyan-400"
                       >
-                        <Eye className="w-8 h-8 group-hover/reveal:scale-110 transition-transform" />
-                        <span className="font-mono text-xs font-bold text-slate-200">
+                        <Eye className="w-6 h-6" />
+                        <span className="font-mono text-[11px] font-bold text-slate-200">
                           TAP TO REVEAL (5s Self-Destruct)
                         </span>
                       </button>
@@ -448,9 +444,9 @@ export default function ChatRoom({
                 )}
 
                 {msg.voiceNote && (
-                  <div className="flex items-center gap-3 mt-1 p-2 rounded-xl bg-black/30 border border-white/10">
+                  <div className="flex items-center gap-2.5 mt-1 p-1.5 rounded-xl bg-black/30 border border-white/10">
                     <AudioPlayer src={msg.voiceNote} />
-                    <span className="text-xs font-mono text-slate-300">Voice Note</span>
+                    <span className="text-[11px] font-mono text-slate-300">Voice Note</span>
                   </div>
                 )}
 
@@ -473,10 +469,10 @@ export default function ChatRoom({
         <div ref={messagesEndRef} />
       </div>
 
-      {/* INPUT PANEL */}
-      <footer className="relative rounded-2xl bg-slate-900/90 border border-slate-800 backdrop-blur-xl p-3 shadow-xl">
+      {/* INPUT PANEL (MOBILE OPTIMIZED) */}
+      <footer className="relative rounded-2xl bg-slate-900/95 border border-slate-800 backdrop-blur-xl p-2 sm:p-3 shadow-xl flex-shrink-0">
         {showEmojiPicker && (
-          <div className="absolute bottom-full left-4 mb-3 p-3 rounded-2xl bg-slate-900 border border-slate-800 shadow-2xl flex flex-wrap gap-2 max-w-xs z-50">
+          <div className="absolute bottom-full left-2 mb-2 p-2 rounded-2xl bg-slate-900 border border-slate-800 shadow-2xl flex flex-wrap gap-1.5 max-w-[260px] z-50">
             {EMOJI_LIST.map((emoji) => (
               <button
                 key={emoji}
@@ -485,7 +481,7 @@ export default function ChatRoom({
                   setInputText(prev => prev + emoji);
                   setShowEmojiPicker(false);
                 }}
-                className="text-2xl p-1.5 rounded-xl hover:bg-slate-800 transition-colors"
+                className="text-xl p-1 rounded-lg hover:bg-slate-800"
               >
                 {emoji}
               </button>
@@ -494,23 +490,23 @@ export default function ChatRoom({
         )}
 
         {isRecording && (
-          <div className="flex items-center justify-between px-4 py-2 bg-red-500/20 border border-red-500/40 rounded-xl mb-2">
-            <div className="flex items-center gap-3">
-              <span className="w-3 h-3 rounded-full bg-red-500 animate-ping" />
-              <span className="font-mono text-sm text-red-300 font-bold">
-                Recording Audio Note ({recordingTime}s)...
+          <div className="flex items-center justify-between px-3 py-1.5 bg-red-500/20 border border-red-500/40 rounded-xl mb-2">
+            <div className="flex items-center gap-2">
+              <span className="w-2.5 h-2.5 rounded-full bg-red-500 animate-ping" />
+              <span className="font-mono text-xs text-red-300 font-bold">
+                Recording ({recordingTime}s)...
               </span>
             </div>
             <button
               onClick={stopRecording}
-              className="px-4 py-1.5 rounded-lg bg-red-500 hover:bg-red-600 text-white font-mono text-xs font-bold transition-colors"
+              className="px-3 py-1 rounded-lg bg-red-500 text-white font-mono text-[11px] font-bold"
             >
-              Send Voice Note
+              Send Voice
             </button>
           </div>
         )}
 
-        <form onSubmit={handleSendText} className="flex items-center gap-2">
+        <form onSubmit={handleSendText} className="flex items-center gap-1.5 sm:gap-2">
           <input
             type="file"
             ref={fileInputRef}
@@ -522,49 +518,49 @@ export default function ChatRoom({
           <button
             type="button"
             onClick={() => fileInputRef.current?.click()}
-            className="p-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-400 hover:text-cyan-400 transition-colors"
-            title="Attach Blur-to-Reveal Ephemeral Image"
+            className="p-2 sm:p-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-400 hover:text-cyan-400 transition-colors flex-shrink-0"
+            title="Attach Ephemeral Image"
           >
-            <ImageIcon className="w-5 h-5" />
+            <ImageIcon className="w-4 h-4 sm:w-5 sm:h-5" />
           </button>
 
           <button
             type="button"
             onClick={() => setShowEmojiPicker(!showEmojiPicker)}
-            className="p-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-400 hover:text-yellow-400 transition-colors"
+            className="p-2 sm:p-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-400 hover:text-yellow-400 transition-colors flex-shrink-0"
             title="Emoji drawer"
           >
-            <Smile className="w-5 h-5" />
+            <Smile className="w-4 h-4 sm:w-5 sm:h-5" />
           </button>
 
           <input
             type="text"
-            placeholder={partnerStatus !== 'active' ? 'Encounter ended...' : 'Type an anonymous message...'}
+            placeholder={partnerStatus !== 'active' ? 'Encounter ended...' : 'Type a message...'}
             disabled={partnerStatus !== 'active'}
             value={inputText}
             onChange={handleInputChange}
-            className="flex-1 px-4 py-3 rounded-xl bg-slate-950 border border-slate-800 text-white font-sans placeholder:text-slate-600 focus:outline-none focus:border-purple-500 transition-colors disabled:opacity-50"
+            className="flex-1 min-w-0 px-3 py-2 sm:px-4 sm:py-3 rounded-xl bg-slate-950 border border-slate-800 text-white font-sans text-xs sm:text-base placeholder:text-slate-600 focus:outline-none focus:border-purple-500 transition-colors disabled:opacity-50"
           />
 
           <button
             type="button"
             onClick={isRecording ? stopRecording : startRecording}
-            className={`p-3 rounded-xl transition-colors ${
+            className={`p-2 sm:p-3 rounded-xl flex-shrink-0 transition-colors ${
               isRecording
                 ? 'bg-red-500 text-white'
                 : 'bg-slate-800 hover:bg-slate-700 text-slate-400 hover:text-pink-400'
             }`}
             title="Hold to Record Voice Note"
           >
-            <Mic className="w-5 h-5" />
+            <Mic className="w-4 h-4 sm:w-5 sm:h-5" />
           </button>
 
           <button
             type="submit"
             disabled={!inputText.trim() || partnerStatus !== 'active'}
-            className="p-3 rounded-xl bg-gradient-to-r from-purple-600 to-indigo-600 hover:from-purple-500 hover:to-indigo-500 text-white transition-all shadow-lg shadow-purple-600/30 disabled:opacity-40 disabled:shadow-none"
+            className="p-2 sm:p-3 rounded-xl bg-gradient-to-r from-purple-600 to-indigo-600 hover:from-purple-500 hover:to-indigo-500 text-white flex-shrink-0 disabled:opacity-40"
           >
-            <Send className="w-5 h-5" />
+            <Send className="w-4 h-4 sm:w-5 sm:h-5" />
           </button>
         </form>
       </footer>
@@ -593,9 +589,9 @@ function BurnCountdownBadge({ burnTimer, timestamp }) {
   if (remaining <= 0) return null;
 
   return (
-    <div className="flex items-center gap-1 text-[10px] font-mono text-pink-300 bg-pink-950/60 border border-pink-500/30 px-2 py-0.5 rounded-full mb-1.5 w-max">
-      <Flame className="w-3 h-3 text-pink-400 animate-pulse" />
-      <span>Self-destruct: {remaining}s</span>
+    <div className="flex items-center gap-1 text-[9px] sm:text-[10px] font-mono text-pink-300 bg-pink-950/60 border border-pink-500/30 px-2 py-0.5 rounded-full mb-1 w-max">
+      <Flame className="w-2.5 h-2.5 sm:w-3 sm:h-3 text-pink-400 animate-pulse" />
+      <span>Burn: {remaining}s</span>
     </div>
   );
 }
@@ -624,9 +620,9 @@ function AudioPlayer({ src }) {
     <button
       type="button"
       onClick={togglePlay}
-      className="p-2 rounded-lg bg-purple-500/20 hover:bg-purple-500/40 text-purple-300 transition-colors"
+      className="p-1.5 rounded-lg bg-purple-500/20 hover:bg-purple-500/40 text-purple-300"
     >
-      {playing ? <Pause className="w-4 h-4" /> : <Play className="w-4 h-4" />}
+      {playing ? <Pause className="w-3.5 h-3.5" /> : <Play className="w-3.5 h-3.5" />}
     </button>
   );
 }
