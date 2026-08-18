@@ -25,7 +25,7 @@ export default function App() {
   const [profile, setProfile] = useState(generateRandomProfile);
   const [view, setView] = useState('lobby');
   const [chatMode, setChatMode] = useState('random');
-  
+
   const [roomId, setRoomId] = useState('');
   const [roomName, setRoomName] = useState('');
   const [passcode, setPasscode] = useState('');
@@ -109,7 +109,7 @@ export default function App() {
       soundFx.playMatched();
       setQueueState({ status: 'idle', mode: 'pair', count: 0 });
       setIncomingRequest(null);
-      
+
       roomCryptoKeyRef.current = await deriveRoomKey(roomId);
 
       setRoomId(roomId);
@@ -249,7 +249,7 @@ export default function App() {
       if (finalMsg.senderId !== newSocket.id) {
         soundFx.playReceive();
       }
-      
+
       setMessages((prev) => [...prev, finalMsg]);
 
       if (finalMsg.burnTimer > 0) {
